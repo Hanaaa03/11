@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~/memories/open_letter — Una carta para ti</title>
+    
+    <!-- Google Fonts: JetBrains Mono, Cormorant Garamond e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fondo atmosférico con brillos sutiles y destellos -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="glow glow-pink"></div>
+        <div class="glow glow-lilac"></div>
+        <div id="stars-container"></div>
+    </div>
+
+    <!-- ==========================================
+         PANTALLA 1: BIENVENIDA
+    =========================================== -->
+    <main id="screen-welcome" class="screen active">
+        <div class="code-window welcome-window">
+            <div class="window-header">
+                <div class="window-dots">
+                    <span class="dot dot-pink"></span>
+                    <span class="dot dot-lilac"></span>
+                    <span class="dot dot-muted"></span>
+                </div>
+                <span class="window-path">~/memories/open_letter</span>
+                <span class="window-status">UTF-8</span>
+            </div>
+
+            <div class="window-body welcome-body">
+                <p class="code-comment">// archive_status: encrypted_memory.dat</p>
+                <div class="sparkle-divider">✦ ─── ⋆⋅☆⋅⋆ ─── ✦</div>
+                
+                <h1 class="main-title">Una carta para ti.</h1>
+                <p class="subtitle">Hay recuerdos que merecen quedarse guardados.</p>
+                
+                <button id="btn-open-letter" class="cyber-btn primary-btn">
+                    [ PRESIONA PARA ABRIR ]<span class="cursor">_</span>
+                </button>
+            </div>
+
+            <div class="window-footer">
+                <span>ln 1, col 1</span>
+                <span>memory_saved ✓</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         PANTALLA 2: MENSAJE INICIAL
+    =========================================== -->
+    <section id="screen-intro" class="screen hidden">
+        <div class="code-window intro-window">
+            <div class="window-header">
+                <div class="window-dots">
+                    <span class="dot dot-pink"></span>
+                    <span class="dot dot-lilac"></span>
+                    <span class="dot dot-muted"></span>
+                </div>
+                <span class="window-path">~/memories/note.txt</span>
+                <span class="window-status">read-only</span>
+            </div>
+
+            <div class="window-body intro-body">
+                <p class="code-tag">&gt; executing personal_message.sh</p>
+                
+                <div class="typewriter-container">
+                    <p id="intro-message" class="intro-text"></p><span class="cursor pink-cursor">|</span>
+                </div>
+
+                <button id="btn-to-menu" class="cyber-btn secondary-btn hidden-btn">
+                    Siguiente →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 3: MENÚ DE LOS SIETE CAPÍTULOS
+    =========================================== -->
+    <section id="screen-menu" class="screen hidden">
+        <div class="menu-container">
+            <header class="menu-header">
+                <div class="path-badge">
+                    <span class="folder-icon">📁</span> ~/letter/chapters
+                </div>
+                <h2 class="section-title">Nuestra historia</h2>
+                <p class="files-count">
+                    <span class="status-dot"></span> 7 files found &nbsp;•&nbsp; <span class="code-muted">select a file to decrypt()</span>
+                </p>
+            </header>
+
+            <!-- Cuadrícula generada dinámicamente desde script.js -->
+            <div id="chapters-grid" class="chapters-grid"></div>
+
+            <footer class="menu-footer">
+                <span class="code-comment">// cada archivo conserva exactamente lo que sentí</span>
+            </footer>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 4: LECTURA DE CAPÍTULO
+    =========================================== -->
+    <section id="screen-reader" class="screen hidden">
+        <div class="reader-wrapper">
+            <!-- Barra superior estilo VS Code -->
+            <div class="reader-topbar">
+                <button id="btn-back-menu" class="nav-code-btn">
+                    ← ~/letter/chapters
+                </button>
+                <span id="reader-filename" class="reader-file-tab">chapter_01.html</span>
+                <span class="reader-status">loading_memory... <span class="pink-text">100%</span></span>
+            </div>
+
+            <article class="code-window reader-window">
+                <div class="window-header">
+                    <div class="window-dots">
+                        <span class="dot dot-pink"></span>
+                        <span class="dot dot-lilac"></span>
+                        <span class="dot dot-muted"></span>
+                    </div>
+                    <span id="reader-code-comment" class="window-path">// Chapter 01</span>
+                    <span class="window-status">♥ archived</span>
+                </div>
+
+                <div class="reader-content">
+                    <header class="chapter-header">
+                        <span id="reader-chapter-num" class="chapter-badge">CHAPTER 01 / 07</span>
+                        <h1 id="reader-chapter-title" class="chapter-title">Título del capítulo</h1>
+                        <div class="title-ornament">─── ⋆⋅☆⋅⋆ ───</div>
+                    </header>
+
+                    <!-- Contenedor donde se inyectan los párrafos y las Polaroids intercaladas -->
+                    <div id="reader-body" class="letter-body"></div>
+                </div>
+
+                <!-- Navegación inferior entre capítulos -->
+                <div class="reader-navigation">
+                    <button id="btn-prev-chapter" class="cyber-btn nav-btn">
+                        ← Anterior
+                    </button>
+                    <button id="btn-menu-center" class="cyber-btn ghost-btn">
+                        [ Índice ]
+                    </button>
+                    <button id="btn-next-chapter" class="cyber-btn nav-btn">
+                        Siguiente →
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         LIGHTBOX PARA AMPLIAR FOTOGRAFÍAS O VIDEOS
+    =========================================== -->
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <div class="lightbox-header">
+                <span id="lightbox-filename" class="code-tag">IMG_MEMORY.JPG</span>
+                <button id="lightbox-close" class="lightbox-close-btn" aria-label="Cerrar imagen">[ cerrar × ]</button>
+            </div>
+            <div class="lightbox-frame">
+                <img id="lightbox-img" src="" alt="Recuerdo ampliado">
+                <video id="lightbox-video" class="hidden" controls playsinline></video>
+                <div class="lightbox-meta">
+                    <span id="lightbox-date" class="polaroid-date"></span>
+                    <p id="lightbox-caption" class="polaroid-caption"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
