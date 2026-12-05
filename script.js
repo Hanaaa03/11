@@ -27,7 +27,7 @@ const CHAPTERS_DATA = [
         ],
         photos: [
             {
-                src: "fotos/Captura de pantalla (709).png",
+                src: "Captura de pantalla (709).png",
                 date: "07.03.2024",
                 caption: "Cuando todo empezó sin que lo supiéramos.",
                 afterParagraph: 3,
@@ -68,7 +68,7 @@ const CHAPTERS_DATA = [
         ],
         photos: [
             {
-                src: "fotos/Captura de pantalla (726).png",
+                src: "Captura de pantalla (726).png",
                 date: "julio - octubre 2024",
                 caption: "Entre confesiones y silencios.",
                 afterParagraph: 5,
@@ -123,7 +123,7 @@ const CHAPTERS_DATA = [
         ],
         photos: [
             {
-                src: "fotos/1.jpeg",
+                src: "1.jpeg",
                 date: "05.01",
                 caption: "Cuando el cariño tuvo un nombre.",
                 afterParagraph: 3,
@@ -131,7 +131,7 @@ const CHAPTERS_DATA = [
                 tilt: "tilt-right"
             },
             {
-                src: "fotos/2.jpeg",
+                src: "2.jpeg",
                 date: "novios",
                 caption: "Nuestros momentos juntos.",
                 afterParagraph: 14,
@@ -139,7 +139,7 @@ const CHAPTERS_DATA = [
                 tilt: "tilt-left"
             },
             {
-                src: "fotos/3.jpeg",
+                src: "3.jpeg",
                 date: "novios",
                 caption: "Guardado con tanto cariño.",
                 afterParagraph: 25,
@@ -175,7 +175,7 @@ const CHAPTERS_DATA = [
         ],
         photos: [
             {
-                src: "fotos/4.mp4",
+                src: "4.mp4",
                 type: "video",
                 date: "video_memory.mp4",
                 caption: "Un pedacito de lo que despertaste en mí.",
@@ -184,7 +184,7 @@ const CHAPTERS_DATA = [
                 tilt: "tilt-left"
             },
             {
-                src: "fotos/Captura de pantalla (1041).png",
+                src: "Captura de pantalla (1041).png",
                 date: "recuerdo",
                 caption: "Siempre presente en mis días.",
                 afterParagraph: 14,
@@ -206,7 +206,7 @@ const CHAPTERS_DATA = [
         ],
         photos: [
             {
-                src: "fotos/Captura de pantalla (1057).png",
+                src: "Captura de pantalla (1057).png",
                 date: "recuerdo",
                 caption: "Lo que el tiempo no se lleva.",
                 afterParagraph: 2,
@@ -267,7 +267,7 @@ const CHAPTERS_DATA = [
         ],
         photos: [
             {
-                src: "fotos/Captura de pantalla (1176).png",
+                src: "Captura de pantalla (1176).png",
                 date: "recuerdo",
                 caption: "Incluso después de todo.",
                 afterParagraph: 9,
